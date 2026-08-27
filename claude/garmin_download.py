@@ -306,6 +306,24 @@ def normalized_activity(summary: Dict[str, Any], details: Dict[str, Any]) -> Dic
             summary.get("averagePower"),
             activity_summary.get("avgPower"),
         ),
+        "weighted_average_watts": first_present(
+            summary.get("normalizedPower"),
+            summary.get("normPower"),
+            activity_summary.get("normalizedPower"),
+            activity_summary.get("normPower"),
+        ),
+        "intensity_factor": first_present(
+            summary.get("intensityFactor"),
+            activity_summary.get("intensityFactor"),
+        ),
+        "training_stress_score": first_present(
+            summary.get("trainingStressScore"),
+            activity_summary.get("trainingStressScore"),
+        ),
+        "activity_training_load": first_present(
+            summary.get("activityTrainingLoad"),
+            activity_summary.get("activityTrainingLoad"),
+        ),
         "max_watts": first_present(
             summary.get("maxPower"),
             activity_summary.get("maxPower"),

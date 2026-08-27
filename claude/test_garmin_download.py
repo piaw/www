@@ -35,6 +35,10 @@ class FakeGarmin:
                 "duration": 3600,
                 "distance": 25000,
                 "elevationGain": 500,
+                "normalizedPower": 150,
+                "intensityFactor": 0.75,
+                "trainingStressScore": 56.25,
+                "activityTrainingLoad": 61.5,
             },
             "metricDescriptors": [
                 {"key": "directTimestamp"},
@@ -160,6 +164,10 @@ class GarminDownloadTest(unittest.TestCase):
         self.assertEqual(payload["activity"]["id"], "101")
         self.assertEqual(payload["activity"]["type"], "cycling")
         self.assertEqual(payload["activity"]["total_elevation_gain"], 500)
+        self.assertEqual(payload["activity"]["weighted_average_watts"], 150)
+        self.assertEqual(payload["activity"]["intensity_factor"], 0.75)
+        self.assertEqual(payload["activity"]["training_stress_score"], 56.25)
+        self.assertEqual(payload["activity"]["activity_training_load"], 61.5)
         self.assertEqual(payload["streams"]["heartrate"], [130, 135])
         self.assertEqual(payload["streams"]["power"], [180, 190])
         self.assertEqual(payload["garmin"]["splits"][0]["splitNumber"], 1)

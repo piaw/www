@@ -21,6 +21,7 @@ Config:
 """
 
 import json
+import math
 import os
 import platform
 import sys
@@ -49,11 +50,17 @@ ATHLETE_ID_ENV = "INTERVALS_ATHLETE_ID"
 API_KEY_ENV = "INTERVALS_API_KEY"
 TIMEZONE_ENV = "COACHING_TIMEZONE"
 ACTIVITY_DATA_DIR_ENV = "COACHING_ACTIVITY_DATA_DIR"
+FTP_ENV = "COACHING_FTP"
 
 DEFAULT_TIMEZONE = "America/Los_Angeles"
+DEFAULT_FTP = 199.0
 DAYS_BACK = 7
 ACTIVITY_PROBE_DAYS = 30
+TRAINING_LOAD_LOOKBACK_DAYS = 180
+ATL_TIME_CONSTANT_DAYS = 7
+CTL_TIME_CONSTANT_DAYS = 42
 ACTIVITY_SOURCE_LABEL = "Local Garmin activity files"
+TRAINING_LOAD_SOURCE_LABEL = "Local Garmin activity load"
 
 # Optional: set to your sport + goal so the brief is pre-contextualised
 SPORT = "cycling"          # e.g. cycling, running, triathlon
@@ -71,6 +78,20 @@ ONE_HOUR = timedelta(hours=1)
 
 
 @dataclass(frozen=True)
+class TrainingLoadMetrics:
+    atl: Optional[float]
+    ctl: Optional[float]
+    form: Optional[float]
+    source: str
+    activities_with_load: int = 0
+    latest_load_date: Optional[str] = None
+
+    @property
+    def available(self) -> bool:
+        return self.atl is not None and self.ctl is not None and self.form is not None
+
+
+@dataclass(frozen=True)
 class ReportContext:
     report_date: date
     oldest: str
@@ -80,6 +101,7 @@ class ReportContext:
     latest_activity_date: Optional[str]
     readiness_reliable: bool
     activity_source: str
+    training_load: Optional[TrainingLoadMetrics] = None
     activity_warning: str = ""
     probe_oldest: Optional[str] = None
     probe_newest: Optional[str] = None
@@ -249,6 +271,19 @@ def configured_activity_data_dir() -> Path:
     return path
 
 
+def configured_ftp() -> float:
+    raw = os.environ.get(FTP_ENV)
+    if not raw:
+        return DEFAULT_FTP
+    try:
+        ftp = float(raw)
+    except ValueError:
+        return DEFAULT_FTP
+    if not math.isfinite(ftp) or ftp <= 0:
+        return DEFAULT_FTP
+    return ftp
+
+
 def is_garmin_activity_payload(payload: Dict[str, Any]) -> bool:
     activity = payload.get("activity")
     if payload.get("source") == "garmin" or isinstance(payload.get("garmin"), dict):
@@ -380,6 +415,164 @@ def activity_field(activity: Any, *names: str) -> Any:
     return None
 
 
+def numeric_value(value: Any) -> Optional[float]:
+    if isinstance(value, bool) or value is None:
+        return None
+    try:
+        parsed = float(value)
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(parsed):
+        return None
+    return parsed
+
+
+def nested_dict(payload: Any, *path: str) -> Dict[str, Any]:
+    current = payload
+    for key in path:
+        if not isinstance(current, dict):
+            return {}
+        current = current.get(key)
+    return current if isinstance(current, dict) else {}
+
+
+def activity_value_sources(activity: Any) -> List[Dict[str, Any]]:
+    root = activity if isinstance(activity, dict) else {}
+    sources = [
+        activity_payload(activity),
+        nested_dict(root, "garmin", "summary"),
+        nested_dict(root, "garmin", "details", "summaryDTO"),
+    ]
+    if isinstance(root, dict):
+        sources.append(root)
+    return sources
+
+
+def first_numeric_activity_value(activity: Any, *names: str) -> Optional[float]:
+    for source in activity_value_sources(activity):
+        for name in names:
+            parsed = numeric_value(source.get(name))
+            if parsed is not None:
+                return parsed
+    return None
+
+
+def activity_training_load_score(activity: Any, ftp: float) -> Optional[float]:
+    explicit_tss = first_numeric_activity_value(
+        activity,
+        "training_stress_score",
+        "trainingStressScore",
+        "tss",
+    )
+    if explicit_tss is not None:
+        return max(0.0, explicit_tss)
+
+    seconds = first_numeric_activity_value(
+        activity,
+        "moving_time",
+        "movingDuration",
+        "elapsed_time",
+        "duration",
+    )
+    intensity_factor = first_numeric_activity_value(
+        activity,
+        "intensity_factor",
+        "intensityFactor",
+    )
+    if seconds and seconds > 0 and intensity_factor and intensity_factor > 0:
+        return max(0.0, (seconds / 3600.0) * (intensity_factor ** 2) * 100.0)
+
+    normalized_power = first_numeric_activity_value(
+        activity,
+        "weighted_average_watts",
+        "normalized_watts",
+        "normalizedPower",
+        "normPower",
+    )
+    if seconds and seconds > 0 and normalized_power and normalized_power > 0:
+        intensity = normalized_power / ftp
+        return max(0.0, (seconds / 3600.0) * (intensity ** 2) * 100.0)
+
+    activity_load = first_numeric_activity_value(
+        activity,
+        "activity_training_load",
+        "activityTrainingLoad",
+        "training_load",
+        "trainingLoad",
+    )
+    if activity_load is not None:
+        return max(0.0, activity_load)
+
+    return None
+
+
+def daily_training_loads(
+    activities: Iterable[Any],
+    timezone_name: str,
+    ftp: Optional[float] = None,
+) -> Tuple[Dict[date, float], int]:
+    ftp_value = ftp or configured_ftp()
+    daily_loads: Dict[date, float] = {}
+    activities_with_load = 0
+
+    for activity in activities:
+        activity_date = activity_local_date(activity, timezone_name)
+        if activity_date is None:
+            continue
+        score = activity_training_load_score(activity, ftp_value)
+        if score is None:
+            continue
+        daily_loads[activity_date] = daily_loads.get(activity_date, 0.0) + score
+        activities_with_load += 1
+
+    return daily_loads, activities_with_load
+
+
+def compute_training_load(
+    activities: Iterable[Any],
+    report_date: date,
+    timezone_name: str,
+    ftp: Optional[float] = None,
+) -> TrainingLoadMetrics:
+    daily_loads, activities_with_load = daily_training_loads(
+        activities,
+        timezone_name,
+        ftp=ftp,
+    )
+    daily_loads = {
+        activity_date: load
+        for activity_date, load in daily_loads.items()
+        if activity_date <= report_date
+    }
+    if not daily_loads:
+        return TrainingLoadMetrics(
+            atl=None,
+            ctl=None,
+            form=None,
+            source="unavailable",
+            activities_with_load=0,
+            latest_load_date=None,
+        )
+
+    atl = 0.0
+    ctl = 0.0
+    current = min(daily_loads)
+    while current <= report_date:
+        load = daily_loads.get(current, 0.0)
+        atl += (load - atl) / ATL_TIME_CONSTANT_DAYS
+        ctl += (load - ctl) / CTL_TIME_CONSTANT_DAYS
+        current += timedelta(days=1)
+
+    return TrainingLoadMetrics(
+        atl=atl,
+        ctl=ctl,
+        form=ctl - atl,
+        source=TRAINING_LOAD_SOURCE_LABEL,
+        activities_with_load=activities_with_load,
+        latest_load_date=max(daily_loads).isoformat(),
+    )
+
+
 def activity_local_date(activity: Any, timezone_name: str) -> Optional[date]:
     payload = activity_payload(activity)
 
@@ -496,6 +689,16 @@ def generate_brief(
             ACTIVITY_SOURCE_LABEL,
         )
 
+    load_oldest, load_newest = date_range(
+        TRAINING_LOAD_LOOKBACK_DAYS,
+        report_date=local_date,
+    )
+    load_activities = ensure_list(
+        activity_loader(load_oldest, load_newest, tz_name),
+        "Garmin activity loader",
+    )
+    training_load = compute_training_load(load_activities, local_date, tz_name)
+
     context = ReportContext(
         report_date=local_date,
         oldest=oldest,
@@ -505,6 +708,7 @@ def generate_brief(
         latest_activity_date=latest_activity,
         readiness_reliable=readiness_reliable,
         activity_source=ACTIVITY_SOURCE_LABEL,
+        training_load=training_load,
         activity_warning=activity_warning,
         probe_oldest=probe_oldest,
         probe_newest=probe_newest,
@@ -527,19 +731,15 @@ def build_brief(
     weight_vals = [w.get("weight") for w in wellness if isinstance(w, dict)]
     sleep_hrs = [s / 3600 if s else None for s in sleep_secs]
 
-    # ── Training load (ATL/CTL/Form) from wellness — most recent non-null entry ──
-    # Intervals.icu stores daily CTL/ATL on the wellness record, not the activity.
+    # ── Training load (ATL/CTL/Form) from local activity files ──
+    training_load = context.training_load
     atl = ctl = form = None
-    for w in reversed(wellness):
-        if isinstance(w, dict) and w.get("ctl") is not None:
-            ctl = round(w["ctl"])
-            atl = round(w["atl"]) if w.get("atl") is not None else None
-            form = (
-                round(w["ctl"] - w["atl"])
-                if (w.get("atl") is not None and w.get("ctl") is not None)
-                else None
-            )
-            break
+    load_source = "unavailable"
+    if training_load is not None and training_load.available:
+        atl = round(training_load.atl)
+        ctl = round(training_load.ctl)
+        form = round(training_load.form)
+        load_source = training_load.source
 
     # ── Activity summary ──
     act_count = len(activities)
@@ -586,10 +786,10 @@ def build_brief(
         wt_str += f"  ({'+' if wt_delta > 0 else ''}{wt_delta}kg this week)"
 
     form_label = ""
-    if form is not None:
-        if not context.readiness_reliable:
-            form_label = "Readiness unknown"
-        elif form < -30:
+    if not context.readiness_reliable:
+        form_label = "Readiness unknown"
+    elif form is not None:
+        if form < -30:
             form_label = "⚠️  High fatigue"
         elif form < -10:
             form_label = "Training block"
@@ -632,6 +832,7 @@ def build_brief(
 ⚡  TRAINING LOAD
    Activities:         {act_count} ({sports_str})
    Total time:         {total_hrs:.1f} hrs
+   Load source:        {load_source}
    ATL (fatigue):      {fmt(atl)}{unreliable_note}
    CTL (fitness):      {fmt(ctl)}{unreliable_note}
    Form (TSB):         {fmt(form)}  {form_label}

@@ -41,8 +41,14 @@ class FakeActivityLoader:
         return self.responses[key]
 
 
-def garmin_activity(start_time, activity_type="road_biking", moving_time=1800):
-    return {
+def garmin_activity(
+    start_time,
+    activity_type="road_biking",
+    moving_time=1800,
+    training_load=None,
+    weighted_average_watts=None,
+):
+    activity = {
         "source": "garmin",
         "activity": {
             "source": "garmin",
@@ -51,6 +57,18 @@ def garmin_activity(start_time, activity_type="road_biking", moving_time=1800):
             "moving_time": moving_time,
         },
     }
+    if training_load is not None:
+        activity["activity"]["training_stress_score"] = training_load
+    if weighted_average_watts is not None:
+        activity["activity"]["weighted_average_watts"] = weighted_average_watts
+    return activity
+
+
+def training_load_range(report_date):
+    return coaching.date_range(
+        coaching.TRAINING_LOAD_LOOKBACK_DAYS,
+        report_date=report_date,
+    )
 
 
 def wellness_records():
@@ -77,9 +95,19 @@ def wellness_records():
 
 class GarminCoachingTest(unittest.TestCase):
     def test_normal_wellness_and_activity_data(self):
+        report_date = date(2026, 8, 7)
+        load_oldest, load_newest = training_load_range(report_date)
         activities = [
             garmin_activity("2026-08-03T08:00:00", moving_time=1800),
             garmin_activity("2026-08-05T08:00:00", moving_time=3600),
+        ]
+        load_history = [
+            garmin_activity(
+                f"2026-08-0{day}T08:00:00",
+                moving_time=3600,
+                training_load=100,
+            )
+            for day in range(1, 8)
         ]
         fake = FakeFetch(
             {
@@ -87,13 +115,16 @@ class GarminCoachingTest(unittest.TestCase):
             }
         )
         activity_loader = FakeActivityLoader(
-            {("2026-08-01", "2026-08-07"): activities}
+            {
+                ("2026-08-01", "2026-08-07"): activities,
+                (load_oldest, load_newest): load_history,
+            }
         )
 
         brief, context = coaching.generate_brief(
             fetcher=fake,
             activity_loader=activity_loader,
-            report_date=date(2026, 8, 7),
+            report_date=report_date,
             timezone_name=TZ,
         )
 
@@ -103,14 +134,26 @@ class GarminCoachingTest(unittest.TestCase):
         self.assertEqual(context.latest_wellness_date, "2026-08-07")
         self.assertEqual(context.latest_activity_date, "2026-08-05")
         self.assertEqual(len(fake.calls), 1)
-        self.assertEqual(activity_loader.calls, [("2026-08-01", "2026-08-07", TZ)])
+        self.assertEqual(
+            activity_loader.calls,
+            [
+                ("2026-08-01", "2026-08-07", TZ),
+                (load_oldest, load_newest, TZ),
+            ],
+        )
         self.assertIn("Activities:         2 (2x road_biking)", brief)
         self.assertIn("Latest wellness date: 2026-08-07", brief)
         self.assertIn("Latest activity date: 2026-08-05", brief)
         self.assertIn("Activity source: Local Garmin activity files", brief)
-        self.assertIn("Fresh / race-ready", brief)
+        self.assertIn("Load source:        Local Garmin activity load", brief)
+        self.assertIn("ATL (fatigue):      66", brief)
+        self.assertIn("CTL (fitness):      16", brief)
+        self.assertIn("Form (TSB):         -50", brief)
+        self.assertNotIn("Fresh / race-ready", brief)
 
     def test_empty_seven_day_activity_data_with_older_activity_found(self):
+        report_date = date(2026, 8, 7)
+        load_oldest, load_newest = training_load_range(report_date)
         older_activities = [garmin_activity("2026-07-31T08:00:00", moving_time=3600)]
         fake = FakeFetch(
             {
@@ -121,13 +164,14 @@ class GarminCoachingTest(unittest.TestCase):
             {
                 ("2026-08-01", "2026-08-07"): [],
                 ("2026-07-02", "2026-07-31"): older_activities,
+                (load_oldest, load_newest): older_activities,
             }
         )
 
         brief, context = coaching.generate_brief(
             fetcher=fake,
             activity_loader=activity_loader,
-            report_date=date(2026, 8, 7),
+            report_date=report_date,
             timezone_name=TZ,
         )
 
@@ -141,6 +185,7 @@ class GarminCoachingTest(unittest.TestCase):
             [
                 ("2026-08-01", "2026-08-07", TZ),
                 ("2026-07-02", "2026-07-31", TZ),
+                (load_oldest, load_newest, TZ),
             ],
         )
         self.assertIn("ACTIVITY SYNC / DATA QUALITY WARNING", brief)
@@ -154,6 +199,8 @@ class GarminCoachingTest(unittest.TestCase):
         self.assertNotIn("Fresh / race-ready", brief)
 
     def test_completely_empty_activity_history(self):
+        report_date = date(2026, 8, 7)
+        load_oldest, load_newest = training_load_range(report_date)
         fake = FakeFetch(
             {
                 ("wellness", "2026-08-01", "2026-08-07"): wellness_records(),
@@ -163,13 +210,14 @@ class GarminCoachingTest(unittest.TestCase):
             {
                 ("2026-08-01", "2026-08-07"): [],
                 ("2026-07-02", "2026-07-31"): [],
+                (load_oldest, load_newest): [],
             }
         )
 
         brief, context = coaching.generate_brief(
             fetcher=fake,
             activity_loader=activity_loader,
-            report_date=date(2026, 8, 7),
+            report_date=report_date,
             timezone_name=TZ,
         )
 
@@ -296,19 +344,21 @@ class GarminCoachingTest(unittest.TestCase):
                 ("wellness", "2026-08-01", "2026-08-07"): wellness_records(),
             }
         )
+        load_oldest, load_newest = training_load_range(date(2026, 8, 7))
+        boundary_activity = {
+            "source": "garmin",
+            "activity": {
+                "source": "garmin",
+                "start_date": "2026-08-08T06:15:00Z",
+                "type": "road_biking",
+                "moving_time": 600,
+                "training_stress_score": 10,
+            },
+        }
         activity_loader = FakeActivityLoader(
             {
-                ("2026-08-01", "2026-08-07"): [
-                    {
-                        "source": "garmin",
-                        "activity": {
-                            "source": "garmin",
-                            "start_date": "2026-08-08T06:15:00Z",
-                            "type": "road_biking",
-                            "moving_time": 600,
-                        },
-                    }
-                ],
+                ("2026-08-01", "2026-08-07"): [boundary_activity],
+                (load_oldest, load_newest): [boundary_activity],
             }
         )
         _brief, context = coaching.generate_brief(
