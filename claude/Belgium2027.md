@@ -14,9 +14,9 @@ Status: draft, **11 December 2026**. A separate alternative to the [Alps 2027 dr
 
 ## Route map
 
-![Geographic overview of the 28-day tour, with red riding corridors, dashed blue regional-train transfers, and detailed panels for the northern loop and Black Forest.](assets/Belgium2027_route.svg)
+![Geographic overview of the 28-day tour, with red riding corridors, dashed blue regional-train transfers, and detailed panels for the northern loop and Black Forest.](assets/Belgium2027_route.png)
 
-[Open the full-size map](assets/Belgium2027_route.svg) · [PNG version](assets/Belgium2027_route.png)
+[Open the full-size map (PNG)](assets/Belgium2027_route.png) · [Vector version (SVG)](assets/Belgium2027_route.svg)
 
 **Red shows the riding corridors; dashed blue shows the regional-train transfers.** The lines join planning waypoints and show how the trip fits together geographically. They are not road-following GPX tracks, and their straight-line lengths do not determine the stage distances. Local ride destinations and hiking areas are marked separately; their final routes and access remain to be plotted.
 
