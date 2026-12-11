@@ -1,42 +1,77 @@
-# Belgium, Luxembourg & Eifel 2027 — Draft Tour Plan
+# Belgium, Luxembourg, Eifel & Black Forest 2027 — Draft Tour Plan
 
-**Frankfurt → train to Trier → Luxembourg City → Semois → Belgian Ardennes → Clervaux → Vianden → Mullerthal → Eifel → Cochem → train to Frankfurt**
+**Frankfurt → train to Trier → Luxembourg City → Semois → Belgian Ardennes → Clervaux → Vianden → Mullerthal → Eifel → Cochem → train to Kirchzarten → Black Forest → Hinterzarten → train to Frankfurt**
 
 Status: draft, **11 December 2026**. A separate alternative to the [Alps 2027 draft](Draft2027.md), using the same multi-night-base and flexible-booking approach.
 
 **Flights: SFO–Frankfurt nonstop, both ways.** Piaw and Boen on the tandem; Xiaoqin on her single. Bowen may come as a passenger, using trains and buses between overnight towns. **No support vehicle.** Carry touring luggage on the bikes, including hiking shoes and a small daypack. No cross-border luggage-transfer service is assumed.
 
-**21 days in Europe, 20 nights:** 12 cycling days, three hiking days, two true rest days, and four arrival/transfer/departure days. The overnight outbound flight from SFO normally starts on the preceding calendar day.
+**28 days in Europe, 27 nights:** 15 cycling days, five hiking days, three true rest days, and five arrival/transfer/departure days. The overnight outbound flight from SFO normally starts on the preceding calendar day.
 
-**Cycling target: about 1,300 m per riding day.** The working numbers below add to **990 km / 15,800 m**, averaging **1,317 m across 12 rides**. These are the arithmetic of routing targets, **not measured GPX totals**. The three hikes are counted separately.
+**Cycling target: about 1,300 m per riding day.** The working numbers below add to **1,200 km / 19,700 m**, averaging **1,313 m across 15 rides**. These are the arithmetic of routing targets, **not measured GPX totals**. The five hikes are counted separately.
+
+---
+
+## Route map
+
+![Geographic overview of the 28-day tour, with red riding corridors, dashed blue regional-train transfers, and detailed panels for the northern loop and Black Forest.](assets/Belgium2027_route.svg)
+
+[Open the full-size map](assets/Belgium2027_route.svg) · [PNG version](assets/Belgium2027_route.png)
+
+**Red shows the riding corridors; dashed blue shows the regional-train transfers.** The lines join planning waypoints and show how the trip fits together geographically. They are not road-following GPX tracks, and their straight-line lengths do not determine the stage distances. Local ride destinations and hiking areas are marked separately; their final routes and access remain to be plotted.
+
+The map makes the two riding sections explicit: **Trier–Ardennes–Luxembourg–Eifel–Cochem**, followed by **Kirchzarten–Hinterzarten in the southern Black Forest**. The long link between them is a train day. Frankfurt remains the arrival/departure point and case-storage base.
+
+Map data: boundaries and rivers from [Natural Earth](https://www.naturalearthdata.com/), public domain; place coordinates from [GeoNames](https://www.geonames.org/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with selected geographic reference coordinates. Locations and corridors are simplified for this planning map.
+
+---
+
+## Scenery: expectations and route priorities
+
+**Expect attractive countryside, historic towns and several especially scenic stretches.** If the goal is to match last year's Alpine spectacle every day, this route could disappoint. Most of the first three weeks have less vertical scale and fewer exposed mountain panoramas. Nor should we assume that an average day will surpass the Bay Area's best coastal, ridge and redwood rides. That comparison is a planning judgment, not an objective scenic ranking.
+
+The distinctive appeal is the combination of river bends, wooded hills, compact historic towns, castles, sandstone passages and volcanic lakes. The Black Forest adds longer mountain climbs, open high country and summit and gorge hikes. It strengthens the finish without making this an Alpine tour.
+
+| Section | Scenic character | What to preserve when plotting |
+|---|---|---|
+| **Bouillon and the Semois** | Wooded river loops and villages inside meanders, best appreciated from above | Include Rochehaut's Frahan viewpoint and consider a short stop at Botassart's Tombeau du Géant. The overlooks need deliberate stops; an enclosed valley road does not give the same view. [Viewpoints][semois-views] |
+| **Esch-sur-Sûre and Vianden** | River bends, compact towns and castles framed by hills | Leave time to stop and walk. Esch's castle climb and the views back toward Vianden are part of the value of the day. [Esch][esch-scenery] · [Éislek viewpoints][eislek-views] |
+| **Mullerthal** | Sandstone walls, narrow passages, forest and small gorges | Keep the E1 hiking day. Much of the distinctive rock scenery is experienced on foot; a road ride through the area does not substitute for it. [E1][e1] · [Landscape][mullerthal-scenery] |
+| **Daun and the Lieser valley** | Volcanic lakes, open views around the maars, then a wooded river valley | Keep the Eifelsteig day and time beside the lakes. Judge the area by the walk as well as its connecting roads. [Eifelsteig Stage 11][eifelsteig] |
+| **Cochem and the Moselle** | River, vineyard slopes and a castle above the town | Choose an attractive approach and leave time after arrival. Expect a popular visitor town, not a remote village. [Cochem][cochem-scenery] |
+| **Southern Black Forest** | Longer climbs, forest alternating with open high country, summit overlooks and a separate gorge landscape | Favor the Schauinsland/Kandel high ground and preserve Feldberg and Wutach hiking. Some viewpoints require a short walk beyond the paved road. [Schauinsland][schauinsland-scenery] · [Feldberg][feldbergsteig] · [Wutach][wutach-walk] |
+
+**The connecting days deserve modest expectations.** Luxembourg City–Florenville and parts of the central Ardennes and Südeifel crossings are likely to be pleasant countryside rather than continuous scenic highlights. This is an assessment of the proposed corridors; actual sightlines, surface quality and traffic still depend on final route selection. Dense forest can make a strenuous climb visually enclosed.
+
+**Scenery takes priority over an exact ascent total.** Aim for roughly 1,300 m on riding days, but do not add a concealed forest climb merely to turn 1,100 m into 1,300 m. Prefer a good village approach, open ridge, overlook or varied descent. Protect time at the scenic stops before adding optional hill spurs. The five hiking days are an essential part of the scenery plan.
 
 ---
 
 ## Design principles
 
-1. **Fixed bases, optional local activities.** Bouillon, La Roche, Clervaux, Echternach and Daun get multiple nights. Choose the local ride or hike with the forecast in hand. Echternach has two full days that can be swapped.
+1. **Fixed bases, optional local activities.** Bouillon, La Roche, Clervaux, Echternach, Daun, Kirchzarten and Hinterzarten get multiple nights. Choose the local ride or hike with the forecast in hand. Echternach and Hinterzarten have full days that can be swapped.
 2. **Ride the hills.** Repeated valley-to-ridge climbs, wooded roads and village approaches supply the climbing. River paths and former railways are useful connectors or shortcuts; they do not define the tour.
 3. **About 1,300 m on riding days, with sensible variation.** A 1,100 m westward transfer and a 1,500 m hill day belong in the same trip. Do not add a pointless climb to make every day identical.
 4. **Paved roads for the loaded tandem.** Check the actual surface and traffic. A tourism page's “road cycling” tag does not prove that its whole GPX is paved.
 5. **Rolling lodging reservations.** Retain the Alps draft's preference for calling one or two nights ahead. Investigate weekends earlier in the week. Do not commit the whole route months in advance.
 6. **Airport logistics are the fixed arrangements.** Confirm carriage of the actual packed bikes, storage of the cases, and the first/last Frankfurt-area accommodation. Return to Frankfurt the day before flying.
-7. **A hike is an activity day.** The seven-hour Lee Trail and Eifelsteig days do not replace the two genuine rest days.
+7. **A hike is an activity day.** The seven-hour Lee Trail and Eifelsteig days do not replace the three genuine rest days.
 8. **Bowen's bus connection is not a tandem bailout.** Passenger mobility and bicycle carriage are separate checks.
 
-### What changed from the first Ardennes draft
+### What changed in the four-week version
 
-- **Start riding in Trier, finish in Cochem.** This keeps both airport transfers on a comparatively useful German regional-rail corridor.
-- **Dinant and Rochefort move to an extension.** Retaining the western detour, three proper hikes, two rest days and airport packing time would overfill three weeks.
-- **Houffalize is on the riding corridor, not a separate overnight.** Continue to Clervaux after the La Roche rest day.
-- **Esch-sur-Sûre is a visit on the Clervaux–Vianden day.** One longer Luxembourg ride preserves Bouillon's two nights and Echternach's three.
-- **Bitburg and Gerolstein remain useful transit gateways.** The riding overnights in the Eifel are Prüm, Daun and Cochem.
-- **The old 17-riding-day totals no longer apply.** This version explicitly makes room for hiking and both airport ends.
+- **Keep the first 19 days, then add the Black Forest.** Cochem ends the northern riding section. Day 20 is a regional-train transfer south, followed by three rides, two hikes and a rest day in two bases.
+- **Kirchzarten gets three nights; Hinterzarten gets four.** The first base provides mountain-road loops near Freiburg; the second provides Feldberg and Wutach hiking with passenger-transit access.
+- **Return to Frankfurt on Day 27, fly on Day 28.** Both large tandem cases remain in Frankfurt throughout the tour. The packing night is preserved.
+- **Dinant and Rochefort remain an alternative extension.** The extra week is allocated to a different mountain region. Restoring the western detour would require replacing another part of this 28-day plan.
+- **Houffalize stays on the riding corridor, not a separate overnight.** Esch-sur-Sûre remains a visit during the Clervaux–Vianden day; Bouillon keeps two nights and Echternach three.
+- **The three-week totals are superseded.** The base plan now contains 15 rides, five hikes and three actual rest days.
 
 ---
 
 ## Calendar and season
 
-**Preferred window: an early-June 2027 arrival, then three weeks.** Exact flight dates and the school calendar remain open. Day 1 below is arrival in Germany, not departure from California.
+**Preferred window: an early-June 2027 arrival, then four weeks.** Exact flight dates and the school calendar remain open. Day 1 below is arrival in Germany, not departure from California.
 
 June is a better default than April for this particular combination of riding and walking. For a representative Ardennes upland town, the Belgian meteorological service's 1991–2020 Saint-Hubert normals give approximately:
 
@@ -46,11 +81,11 @@ June is a better default than April for this particular combination of riding an
 | May | 17°C | 7°C |
 | June | 20°C | 10°C |
 
-These are climate averages, not a forecast. June still needs rain layers and provision for drying clothes. This route has no high Alpine pass-opening dependency. [Climate source][climate]
+These are climate averages, not a forecast. June still needs rain layers and provision for drying clothes. This route has no high Alpine pass-opening dependency. The Black Forest adds exposed summit and ridge days; use the local forecast when choosing them. [Climate source][climate]
 
 ### Dates to work around
 
-- **Rock am Ring: 4–6 June 2027, Nürburgring.** Keep the Eifel toward the end of the tour; do not assume a nearby last-minute room during the festival. [Event dates][rock]
+- **Rock am Ring: 4–6 June 2027, Nürburgring.** The Eifel is on Days 16–19, before the Black Forest finish; do not assume a nearby last-minute room during the festival. [Event dates][rock]
 - **Luxembourg National Day: 23 June.** If the actual dates put us in Luxembourg then, check holiday timetables and the desired lodging. [Public holidays][holidays]
 - **If Bowen comes, check the Belgian transfer days before fixing the calendar.** A good weekday bus connection may not be a good Sunday connection.
 
@@ -65,10 +100,12 @@ These are climate averages, not a forecast. June still needs rain layers and pro
 | **Clervaux** | 2 | Lee Trail with passenger-train access | Goebelsmühle–Kautenbach hike |
 | **Echternach** | 3 | Mullerthal hike plus a genuine rest day | Swap the two full days according to weather |
 | **Daun** | 2 | Volcanic lakes and Lieser valley | Eifelsteig day; published cycling loops are alternatives |
+| **Kirchzarten** | 3 | Southern Black Forest road climbing | Schauinsland and Kandel/St. Peter loops; train access to Freiburg |
+| **Hinterzarten** | 4 | Summit and gorge hiking, plus rest | Feldbergsteig, Wutachschlucht and a genuine rest day; reorder for weather |
 
-**Night ledger — 20 total:** Frankfurt area 1; Trier 1; Luxembourg City 1; Florenville 1; Bouillon 2; Saint-Hubert 1; La Roche 2; Clervaux 2; Vianden 1; Echternach 3; Prüm 1; Daun 2; Cochem 1; Frankfurt area 1.
+**Night ledger — 27 total:** Frankfurt area 1; Trier 1; Luxembourg City 1; Florenville 1; Bouillon 2; Saint-Hubert 1; La Roche 2; Clervaux 2; Vianden 1; Echternach 3; Prüm 1; Daun 2; Cochem 1; Kirchzarten 3; Hinterzarten 4; Frankfurt area 1.
 
-Two nights provide **one full local day**. They do not guarantee both a hike and a ride. Echternach's third night is the meaningful weather flexibility in the second half.
+Two nights provide **one full local day**. They do not guarantee both a hike and a ride. Echternach's third night and Hinterzarten's four-night stay provide the main weather flexibility. Kirchzarten's two full riding days can also be swapped.
 
 ---
 
@@ -111,7 +148,7 @@ Two nights provide **one full local day**. They do not guarantee both a hike and
 
 For Bowen, **bus 182 directly connects Clervaux and Vianden**. He need not follow the cyclists' detour to Esch. [Line 182][bus182]
 
-### Days 16–21 — Eifel, Moselle and Frankfurt return
+### Days 16–19 — Eifel and Moselle
 
 | Day | Stage / overnight | Target or activity | Notes |
 |---|---|---|---|
@@ -119,12 +156,28 @@ For Bowen, **bus 182 directly connects Clervaux and Vianden**. He need not follo
 | **17** | **Prüm → Gerolstein corridor → Daun** | **85 km / +1,350 m** | Add the Duppach/Schneifel approach or selected volcanic ridges. The direct official Prüm–Daun cycle corridor is only 46 km; it does not establish this day's proposed workload. |
 | **18** | **DAUN — Eifelsteig hike to Manderscheid** | **23.4 km / +564 m, about 7 h walking** | Three volcanic lakes, then the Lieser valley. Bus 300 back to Daun. Leave the bikes and bags at the hotel. |
 | **19** | **Daun → Cochem** | **80 km / +1,200 m** | Volcanic country and selected upland roads before the Moselle descent. The direct downhill connection would miss the climbing target. Finish in Cochem. |
-| **20** | **Cochem → Koblenz → Frankfurt Airport area** | Transfer and packing | Regional trains; allow roughly three hours for the rail connection as an estimate, plus handling time. Retrieve cases, dismantle and pack. Overnight near the departure gateway. |
-| **21** | **Frankfurt → SFO nonstop** | Departure | No intercity train connection with the bikes on flight morning. |
 
-**D16–17 are the final substantial moving days.** Allow roughly 80–100 km when plotting the hilly variants. Prüm is a useful split: pushing from Echternach straight to Gerolstein would make the day unnecessarily long. The official Eifel-Ardennen description confirms the repeated valley crossings between Prüm and Daun; it does not certify our custom route or all its surfaces. [Eifel route context][eifel-ardennen]
+**D16–17 are the final substantial moving days in the northern section.** Allow roughly 80–100 km when plotting the hilly variants. Prüm is a useful split: pushing from Echternach straight to Gerolstein would make the day unnecessarily long. The official Eifel-Ardennen description confirms the repeated valley crossings between Prüm and Daun; it does not certify our custom route or all its surfaces. [Eifel route context][eifel-ardennen]
 
-**Keep Day 20.** A rail cancellation, a full bicycle area or a packing problem should consume a buffer at the airport end, not the flight home.
+### Days 20–28 — Black Forest and Frankfurt return
+
+| Day | Stage / overnight | Target or activity | Notes |
+|---|---|---|---|
+| **20** | **Regional trains Cochem → Kirchzarten** | Full transfer day | Plan the German regional corridor via Koblenz/Rhine valley and Freiburg, then the local train to Kirchzarten. The exact interchanges depend on the dated timetable. Allow a travel day; do not use an ICE timing for the assembled tandem. |
+| **21** | **KIRCHZARTEN — Schauinsland road loop** | **70 km / +1,300 m**, unloaded | A paved Oberried/Schauinsland planning loop with a different return where practical. Choose the climbing direction and descent for road conditions. Same room. |
+| **22** | **KIRCHZARTEN — Kandel / St. Peter hill loop** | **75 km / +1,400 m**, unloaded | Choose a coherent paved Kandel–St. Peter circuit. Do not force both sides of the mountain into a much larger climbing day. Swap with Day 21 for weather. |
+| **23** | **Kirchzarten → St. Märgen / Breitnau → Hinterzarten** | **65 km / +1,200 m** | Take a deliberate upland route with selected hill spurs; the direct transfer is shorter. Plot a paved line away from the B31 valley-road shortcut. Begin four nights in Hinterzarten. |
+| **24** | **HINTERZARTEN — Feldbergsteig hike** | **12.4 km / +502 m, about 5 h walking** | Passenger train/bus approach to Feldberger Hof/Haus der Natur. Summit country and Feldsee; bikes and bags stay at the hotel. |
+| **25** | **HINTERZARTEN — true rest day** | Rest | Town, laundry, food. Swap Days 24–26 around forecast and bus operation, preserving one actual rest day. |
+| **26** | **HINTERZARTEN — Wutachschlucht hike** | **12.5 km / +230 m, about 3 h 45 min walking** | Published Wutachmühle–Schattenmühle route; passenger train/bus approach and return selected before setting out. This is a gorge day, not a summit climb. |
+| **27** | **Hinterzarten → Freiburg → Rhine valley → Frankfurt Airport area** | Transfer and packing | Regional trains with generous changes. Retrieve cases, dismantle and pack. Reserve the whole day for returning and packing, with a Frankfurt-area overnight. |
+| **28** | **Frankfurt → SFO nonstop** | Departure | No intercity train connection with the bikes on flight morning. |
+
+**D21–23 add 210 km / 3,900 m of routing targets.** Official Freiburg-area road routes include a Schauinsland circuit of 64.6 km / 1,200 m and a Kandel circuit of 43.9 km / 1,120 m. These establish the suitability of the terrain, not the exact distances of our Kirchzarten-based variants. Plot the connections and inspect surfaces before importing any published route. [Regional road-cycling examples][freiburg-road]
+
+**Current roadworks check:** the Hochschwarzwald cycling page flags construction on the Feldberg pass approach from Todtnau, and its suggested diversion includes gravel. This is a notice to refresh before June 2027, not a claim that the closure will still apply then. Do not quietly substitute that diversion into a paved tandem route. [Roadworks and route catalogue][blackforest-road]
+
+**Keep Day 27.** A rail cancellation, a full bicycle area or a packing problem should consume a buffer at the airport end, not the flight home.
 
 ---
 
@@ -150,6 +203,18 @@ Do not substitute another short station-to-station path merely because it has th
 
 **Current notice:** a signed bridge-repair diversion south of Üdersdorfer Mühle. Refresh the route status/GPX before the trip; do not assume the original alignment is available.
 
+### Hinterzarten — Feldbergsteig
+
+**12.44 km, +502 m / −520 m, approximately five hours.** The published circuit starts at Haus der Natur and visits Feldberg summit country and Feldsee. Take a passenger train/bus connection to the Feldberger Hof/Haus der Natur area; the route page identifies S10/S11 and buses 7255/7300 as approaches. Choose the actual interchange and return for the date. [Official circuit and access][feldbergsteig]
+
+The bikes stay in Hinterzarten. Move this hike within Days 24–26 to use the clearest suitable summit day, keeping the rest day intact.
+
+### Hinterzarten — Wutachmühle to Schattenmühle
+
+**12.48 km, +230 m / −130 m, approximately 3 h 45 min walking.** Follow the river upstream through the Wutach gorge, rock galleries and the Bad Boll area to Schattenmühle. The published route also offers an earlier exit at Boll, shortening it by about 3 km. Narrow ledges and wet paths make footing relevant even though the ascent is modest. [Official walk][wutach-walk]
+
+Plan passenger rail from Hinterzarten toward the Löffingen corridor, with the bus connections to the two trailheads checked as a pair. The tourism office publishes different weekday and weekend hiking-bus schedules and notes a school-day limitation at Schattenmühle. The exact June 2027 connection remains open; shorten at Boll or change the hiking day if that produces a better return. No bicycle carriage is needed. [Hiking buses and access][wutach-access]
+
 ### Bouillon option — Rochehaut's ladder walk
 
 **5.2 km, +203 m.** Short, steep and exposed, with ladders above the Semois. Choose it only when everyone is comfortable with the exposure and conditions are dry; the official guidance advises against the slippery descent after heavy rain. [Official walk][ladders]
@@ -164,7 +229,7 @@ This **replaces Day 6's riding loop**. Arrange the short transfer to Rochehaut s
 | **Daun** | **Sportlich & motiviert: 79.2 km / +1,018 m** | Replace the Eifelsteig day. [Shorter loop][daun-short] |
 | **Daun** | **Lang & ausdauernd: 102.8 km / +1,627 m** | A longer unloaded option, not an extra ride after the hike. [Longer loop][daun-long] |
 
-These alternatives are excluded from the 990 km / 15,800 m base totals.
+These alternatives are excluded from the 1,200 km / 19,700 m base totals.
 
 ---
 
@@ -180,7 +245,7 @@ Lufthansa's published tandem category allows up to two seats, 32 kg, 315 cm maxi
 
 ### Case storage is the first lodging question
 
-Use the same Frankfurt-area accommodation on Days 1 and 20 **if it agrees to hold the cases throughout the tour**. Confirm:
+Use the same Frankfurt-area accommodation on Days 1 and 27 **if it agrees to hold the cases throughout the tour**. Confirm:
 
 - The two tandem cases plus whatever packing Xiaoqin uses.
 - Space and permission to assemble on arrival and pack on return.
@@ -197,9 +262,17 @@ The airport's regional station is beneath Terminal 1, with lift access. Use regi
 
 Allow half a day, comfortable platform changes and the possibility of a later train. The published RE2/Moselle timetables establish the corridor; they are not a guaranteed bicycle-space reservation or a final June connection. [RE2 timetable][re2] · [Moselle timetable][mosel]
 
+### Transfer to the Black Forest
+
+**Cochem → German regional corridor → Freiburg → Kirchzarten**, on Day 20. The broad approach is via Koblenz and the Rhine valley, with the actual interchange chain chosen from the dated timetable. Budget a full travel day, including handling the tandem and waiting for a later service if its bicycle area is full. Do not route through French TER services as an assumed shortcut.
+
+Kirchzarten and Hinterzarten lie on the regional rail corridor from Freiburg into the Black Forest. This provides passenger mobility for Bowen and the hiking excursions; carrying the assembled tandem requires the separate vehicle/operator/space check below. [Black Forest access][blackforest-access] · [Regional network][breisgau-network]
+
 ### Return by regional rail
 
-**Cochem → Koblenz → Frankfurt(M) Flughafen Regionalbf**, on Day 20. Approximately three hours is a connection-planning estimate. The specific trains, operator, works and bicycle area must be checked for the chosen day. Pack that afternoon/evening.
+**Hinterzarten → Freiburg → Rhine-valley regional connections → Frankfurt(M) Flughafen Regionalbf**, on Day 27. Reserve the whole day for travel and packing, rather than promising a fast long-distance connection. Check the chosen trains, platforms, bicycle areas and replacement-bus works before committing the last touring night. Retrieve the cases and pack that afternoon/evening, with a Frankfurt-area overnight before Day 28's flight.
+
+If major works prevent a usable return, leave the Black Forest earlier or shorten a local activity. Do not spend the packing buffer on another riding day.
 
 ### Tandem policy: operator matters
 
@@ -207,6 +280,8 @@ Allow half a day, comfortable platform changes and the possibility of a later tr
 |---|---|
 | **DB regional trains** | Tandems can travel on trains with larger bicycle-storage capacity when safely accommodated. No general reservation of a regional bicycle space. [DB rules][db-bike] |
 | **vlexx regional trains** | Explicitly permits tandems when there is enough space and safe stowage. [Conditions, §15][vlexx] |
+| **Baden-Württemberg regional trains** | Official guidance allows tandems on many trains when space permits; actual operator, vehicle and local rules still apply. No reservation or carriage guarantee. Check the Freiburg–Kirchzarten–Hinterzarten services specifically. [State guidance][bwegt-bike] |
+| **French TER Grand Est** | Explicitly excludes assembled tandems. The Black Forest extension stays on the German side; Alsace/Vosges is not an equivalent rail-insured substitute. [TER rules][ter-grand-est] |
 | **German ICE/IC long-distance trains** | DB excludes assembled tandems. A normal bicycle symbol or bike reservation does not clear the tandem. [DB rules][db-bike] |
 | **Belgian SNCB** | Explicitly includes tandems, subject to space. Ask the attendant before boarding. Its BikeOnTrain planner shows access and bicycle areas. [SNCB][sncb-bike] |
 | **Luxembourg CFL** | Published guidance excludes tandems from normal bicycle acceptance. Do not plan an essential tandem transfer on the assumption that it is allowed. Passenger-only hiking trips remain useful. [CFL guidance][cfl-bike] |
@@ -224,20 +299,20 @@ Allow half a day, comfortable platform changes and the possibility of a later tr
 | **Amsterdam** | SFO nonstop | NS does not give recreational tandems the ordinary bicycle allowance; poor fit for the intended rail insurance. [NS rules][ns-bike] |
 | **Brussels / Luxembourg** | Closer to the riding | Neither is on SFO's current nonstop list. [SFO network][sfo] |
 
-The current plan is a **Frankfurt round trip**. An onward northern-European leg is not silently included in Day 21.
+The current plan is a **Frankfurt round trip**. The Black Forest is the fourth week; an onward northern-European leg is not included after Day 28.
 
 ---
 
 ## Lodging — preserve the flexible policy
 
-**Do not pre-book twenty nights months ahead.** Settle the airport/case arrangements, then use rolling reservations for the touring days.
+**Do not pre-book all 27 nights months ahead.** Settle the airport/case arrangements, then use rolling reservations for the touring days.
 
 | Situation | Working approach |
 |---|---|
 | **Frankfurt arrival and final night** | Reserve once flight dates and case storage are agreed. |
 | **Ordinary weekday move** | Call/book one or two nights ahead, as in the Alps draft. Establish the next bed before setting off into a day with few alternatives. |
 | **Friday/Saturday or an event weekend** | Look earlier in the week; reserve once the route is reasonably settled. This is a reason to check availability, not a standing months-ahead booking requirement. |
-| **Multi-night base** | Book the full stay when it enters the rolling window. Verify the room is available for all nights so weather flexibility does not require moving hotels. |
+| **Multi-night base** | Book the full stay when it enters the rolling window. Verify the room is available for all nights so weather flexibility does not require moving hotels. Check Kirchzarten's three nights and Hinterzarten's four together before starting the Black Forest transfer; a specific family room may need an earlier call. |
 | **Bowen joining** | Set the overnight town and his transport plan together. Confirm the room configuration for three/four people rather than assuming a standard double will work. |
 
 There is no dated room-availability survey behind this plan. Flexibility works only if there are acceptable alternatives; a small village or a particular family-room requirement deserves an earlier call. Nearby lodging can add a substantial climb, so check location as well as vacancy.
@@ -251,6 +326,8 @@ There is no dated room-availability survey behind this plan. Flexibility works o
 **The extra question:** can the secure storage accommodate **one tandem and one single**, with an entrance, turns and any stairs that work for the tandem? A rack for ordinary bicycles does not answer that.
 
 On hiking days, agree that the bicycles and touring bags stay at the accommodation while everyone takes shoes, rain layers and daypacks. Multi-night stays make this straightforward without a support vehicle.
+
+**Black Forest passenger transport:** ask whether the accommodation supplies the KONUS guest card and check its validity area. Participating hosts can provide regional passenger bus/train travel during the stay. This is useful for Bowen and the hiking days, but does not establish permission or a reserved space for the tandem. [KONUS information][konus]
 
 ---
 
@@ -272,9 +349,13 @@ The overnight towns are workable as a concept, but **his itinerary needs its own
 | **Echternach → Prüm** | **410 to Bitburg ZOB, then 440 to Prüm** | Connection; cross-border ticket coverage |
 | **Prüm → Daun** | **460 to Gerolstein, then 700 to Daun** | Two buses, even though the interchange is called Bahnhof |
 | **Daun → Cochem** | **RegioBus 700** | Choose a departure with room for the luggage he carries |
-| **Cochem → Frankfurt** | Rejoin the family transfer | Same overnight before the flight |
+| **Cochem → Kirchzarten** | Rejoin the family on Day 20's regional transfer | Full travel day; the bike-space constraints belong to the riders |
+| **Kirchzarten local days** | Stay in the base; passenger trains to Freiburg or local buses for outings | No daily hotel move; coordinate any shared hiking or visits |
+| **Kirchzarten → Hinterzarten** | Passenger train on the Black Forest corridor | Same endpoint as the cyclists, without following their hill detour |
+| **Hinterzarten hiking days** | Join the passenger train/bus outings, or choose a separate local day | Check Feldberg and Wutach connections for the actual day |
+| **Hinterzarten → Frankfurt** | Rejoin the family on Day 27's transfer | Same overnight before the flight |
 
-Transport sources: [Florenville][florenville-transit] · [Bouillon][bouillon-transit] · [La Roche][laroche-transit] · [Luxembourg planner][mobiliteit] · [182][bus182] · [410][bus410] · [VRT Waldeifel/440][vrt440] · [460 timetable][bus460] · [700 corridor][bus700].
+Transport sources: [Florenville][florenville-transit] · [Bouillon][bouillon-transit] · [La Roche][laroche-transit] · [Luxembourg planner][mobiliteit] · [182][bus182] · [410][bus410] · [VRT Waldeifel/440][vrt440] · [460 timetable][bus460] · [700 corridor][bus700] · [Black Forest access][blackforest-access] · [Regional network][breisgau-network] · [KONUS][konus].
 
 Do not quietly assume Bowen carries all the family luggage. The riders remain self-contained. Give him the agreed destination and a workable arrival plan; arrange luggage drop-off if he arrives before room check-in.
 
@@ -286,16 +367,17 @@ If an awkward Belgian transfer falls on the wrong day, adjust that overnight or 
 
 The flight home and the final Frankfurt packing night are the end constraints. Local activities provide the first adjustments.
 
-1. **Bouillon's loop is the first optional ride to cut.** Leave after one night if a whole day must be recovered; if simply changing activity, substitute the ladder walk and keep the base.
+1. **Trim optional hill spurs and duplicate local riding before sacrificing the scenic stops.** If a whole day must be recovered, the second Kirchzarten ride or Bouillon's local day can be removed along with its overnight. Choose according to the forecast and which viewpoints have already been seen; do not assume the Semois loop is expendable merely because it starts and ends at the same hotel.
 2. **Choose between a hike and a local ride.** A forecast change does not require doing both later. Keep the genuine rest days distinct from seven-hour walks.
 3. **Shorten hill spurs on moving days.** This lowers the day's ascent target; it does not change the overnight or demand a train that cannot carry the tandem.
-4. **Keep the final transfer/packing day.** Recover time upstream rather than planning a tight Cochem-to-flight connection.
+4. **Use the Black Forest base days as adjustable activities.** Shorten the Kandel/Schauinsland loops, or choose one hike if a disruption costs a day. Recover a whole night only by revising the stay explicitly; do not automatically turn the rest day into a make-up ride.
+5. **Keep Day 27's transfer/packing day.** Recover time upstream rather than planning a tight Hinterzarten-to-flight connection.
 
-**If Esch deserves an overnight:** split Day 12 into Clervaux–Esch and Esch–Vianden. Fund that extra night by giving up the Bouillon local day, or extend the holiday. Do not pretend the extra overnight fits for free.
+**If Esch deserves an overnight:** split Day 12 into Clervaux–Esch and Esch–Vianden. Fund that extra night by giving up the Bouillon local day or one Black Forest base day, or extend beyond 28 days. Do not pretend the extra overnight fits for free.
 
-**If Dinant/Rochefort matter:** add a western extension between the Semois and central Ardennes. It needs extra stages or an explicit replacement of something in the core plan. The original Dinant-start itinerary is useful source material, but its airport approach and day count are not this plan.
+**If Dinant/Rochefort matter:** add a western extension between the Semois and central Ardennes. It needs extra stages or an explicit replacement of some Black Forest time; it is not also included in these 28 days. The original Dinant-start itinerary is useful source material, but its airport approach and day count are not this plan.
 
-**If hiking becomes the main interest:** add nights at Clervaux or Daun. Avoid turning every good hike into an obligation after a full riding day.
+**If hiking becomes the main interest:** replace a Kirchzarten cycling day with a local walk, or move a night to Clervaux/Daun and adjust the Black Forest stay. Avoid turning every good hike into an obligation after a full riding day.
 
 ---
 
@@ -309,20 +391,21 @@ The flight home and the final Frankfurt packing night are the end constraints. L
 
 ### Regional rail
 
-- Check the chosen **FRA–Koblenz–Trier** and **Cochem–Koblenz–FRA** services, operators, bicycle areas and works.
+- Check the chosen **FRA–Koblenz–Trier**, **Cochem–Kirchzarten** and **Hinterzarten–FRA** regional services, operators, bicycle areas and works. The two Black Forest transfers have whole travel days allocated.
 - Keep generous connections. Regional tandem acceptance is space-dependent, not a reserved entitlement.
 - Check actual rail service for the Lee Trail passenger excursion. A bus substitution is different when travelling without bicycles.
 
 ### Route plotting
 
 - Build each custom road GPX, then measure distance/ascent and inspect surface/traffic. The numbers in this page are targets, not navigation data.
-- Prioritise **Days 3–4**, the new approach from Trier; **Day 12**, the combined Luxembourg stage; and **Days 16–17**, the consolidated Eifel crossing.
-- Check road approaches into/out of Luxembourg City and the Semois forest sections particularly carefully.
+- Prioritise **Days 3–4**, the approach from Trier; **Day 12**, the combined Luxembourg stage; **Days 16–17**, the Eifel crossing; and **Days 21–23**, the new Black Forest road variants.
+- Check road approaches into/out of Luxembourg City and the Semois forest sections particularly carefully. For Day 23, use an upland paved route rather than the B31 valley road; refresh the Feldberg roadworks notice before choosing any southern loop.
 - A low summit altitude does not cap the day's climbing. Conversely, a scenic river route does not automatically supply 1,300 m.
 
 ### Hikes and Bowen
 
 - Refresh Eifelsteig Stage 11's bridge-diversion notice and return-bus timetable.
+- Check the Feldberg approach/return and both Wutach trailhead buses, including weekday/weekend operation. Keep the Hinterzarten hiking days movable.
 - Confirm dry conditions and everyone's comfort with exposure before choosing Rochehaut's ladders.
 - If Bowen joins, resolve **Saint-Hubert–La Roche** and **La Roche–Clervaux** before fixing that week's calendar.
 - Confirm hotel occupancy, luggage drop-off and bicycle storage as each reservation is made.
@@ -378,3 +461,20 @@ Transport policies, route descriptions and event information were checked during
 [vrt440]: https://www.vrt-info.de/ueber-uns/busnetze/waldeifel
 [bus460]: https://www.mobiliteit.lu/wp-content/uploads/horaires-new/vrt/460.pdf?v=20260402
 [bus700]: https://www.vrminfo.de/en/timetable/line-timetable/timetable-booklets/county-of-cochem-zell/
+
+[freiburg-road]: https://www.schwarzwaldregion-freiburg.de/erleben/rad/rennrad
+[blackforest-road]: https://www.hochschwarzwald.de/erleben/radfahren/rennrad-touren
+[feldbergsteig]: https://www.hochschwarzwald.de/touren/geniesserpfad-feldbergsteig-9800dccd10
+[wutach-walk]: https://www.hochschwarzwald.de/touren/tour-durch-die-wutachschlucht-c298e85ea4
+[wutach-access]: https://www.hochschwarzwald.de/erleben/wutachschlucht
+[bwegt-bike]: https://www.bwegt.de/reiseinformationen/fahrrad
+[ter-grand-est]: https://www.ter.sncf.com/grand-est/services-contacts/voyager-en-train-avec-son-velo/voyager-avec-son-velo
+[blackforest-access]: https://www.hochschwarzwald.de/service/lage-anreise
+[breisgau-network]: https://vm.baden-wuerttemberg.de/de/mobilitaet-verkehr/bahn-und-bus/oepnv-angebot-fuer-reisende/bahnnetze-in-baden-wuerttemberg/netz-9a-breisgau-s-bahn-ost-west
+[konus]: https://www.hochschwarzwald.de/planen-buchen/hochschwarzwald-card/konus-gaestekarte
+[semois-views]: https://www.visitbouillon-ardenne.be/en/find-inspiration/not-to-be-missed/viewpoints-panoramas/
+[esch-scenery]: https://www.visit-eislek.lu/place/esch-sur-sure
+[eislek-views]: https://www.visit-eislek.lu/explore-nature/hiking-through-eislek/viewpoints
+[mullerthal-scenery]: https://www.mullerthal.lu/discover-the-mullerthal-region/hiking/mullerthal-trail
+[cochem-scenery]: https://www.visitmosel.de/en/cities-and-towns/cochem
+[schauinsland-scenery]: https://visit.freiburg.de/en/discover/outdoor-activities/hiking/schauinsland
