@@ -1,36 +1,31 @@
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-📊 Weekly Training Check-in — August 8, 2026
+📊 Weekly Training Check-in — December 11, 2026
    Sport: Cycling | Goal: Base Fitness
-   Period: 2026-08-02 → 2026-08-08 (America/Los_Angeles)
-   Latest wellness date: 2026-08-08
-   Latest activity date: 2026-07-29
+   Period: 2026-12-05 → 2026-12-11 (America/Los_Angeles)
+   Latest wellness date: 2026-12-11
+   Latest activity date: 2026-12-10
+   Activity source: Local Garmin activity files
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 🫀  RECOVERY & WELLNESS
-   HRV rMSSD (last night): 29.0ms  (-21% vs 7d avg)
+   HRV rMSSD (last night): 35.0ms  (+15% vs 7d avg)
    HRV SDNN  (last night): –
    Avg sleeping HR:         –
    ── 7-day averages ──────────────────
-   HRV rMSSD (7d avg):     36.7ms →
+   HRV rMSSD (7d avg):     30.4ms ↑20%
    HRV SDNN  (7d avg):     –
-   Resting HR (7d avg):    52.0 bpm →
-   Sleep (avg):        7.3 hrs ↑20%
-   Sleep score (avg):  74.0
-   Weight (latest):    62.909kg  (-1.3kg this week)
-
-!!! ACTIVITY SYNC / DATA QUALITY WARNING !!!
-   Intervals.icu returned 0 activities for 2026-08-02 → 2026-08-08.
-   Checked preceding 30 days (2026-07-03 → 2026-08-01).
-   Most recent activity found during probe: 2026-07-29
-   Garmin-to-Intervals activities may be empty or stale even while wellness syncs.
-   ATL, CTL, and TSB readiness are unreliable; treat readiness as unknown.
+   Resting HR (7d avg):    61.0 bpm →
+   Sleep (avg):        8.3 hrs ↓19%
+   Sleep score (avg):  56.0
+   Weight (latest):    65.5kg  (-0.6kg this week)
 
 ⚡  TRAINING LOAD
-   Activities:         0 (–)
-   Total time:         0.0 hrs
-   ATL (fatigue):      10  (unreliable)
-   CTL (fitness):      67  (unreliable)
-   Form (TSB):         57  Readiness unknown
+   Activities:         7 (5x walking, 2x cycling)
+   Total time:         5.4 hrs
+   Load source:        Local Garmin activity load
+   ATL (fatigue):      26
+   CTL (fitness):      64
+   Form (TSB):         38  ✅ Fresh / race-ready
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Based on the above, please:
