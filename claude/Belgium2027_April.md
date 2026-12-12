@@ -4,7 +4,7 @@
 
 Status: revised proposal, researched **11 December 2026**. A spring alternative to the [28-day June plan](Belgium2027.md), following the practical structure of [Draft2027](Draft2027.md).
 
-**14 calendar days away, including both flights; 12 nights in Europe.** This version assumes **Piaw, Xiaoqin and Boen each bring an ordinary single bicycle**. Bowen may join and travel between overnight destinations by public transport. There is no support vehicle or assumed luggage-transfer service: carry the touring kit between bases, and leave it at the accommodation on loop and hiking days.
+**14 calendar days away, including both flights; 12 nights in Europe.** This version assumes **Piaw, Xiaoqin and Boen each bring an ordinary single bicycle**. Bowen may join and travel between overnight destinations by public transport. **Piaw will carry the shared touring luggage for all three riders in rack-mounted panniers on moving days. Xiaoqin and Boen will carry only light personal essentials.** There is no support vehicle or assumed luggage-transfer service. The panniers stay at the accommodation on loop and hiking days.
 
 The main transfers use **four trains, with just one change between trains, at Liège on the return**. Optional short trains for a hiking day and local Frankfurt hotel/airport access are additional. Exact April departures, engineering work and availability for all three bicycles remain to be checked before booking.
 
@@ -18,7 +18,7 @@ This keeps the reason for the trip intact: Boen's interest in Belgium began with
 
 The cycling runs **Namur → Dinant → Rochefort → Durbuy**, with hill loops from Dinant and Rochefort. Finish near **Barvaux station**, on a direct local service to Liège, where a direct ICE serves Frankfurt Airport. There is no need for a long-distance bus, hired van or rental car.
 
-The working cycling budget is **about 220 km and 2,900 m of ascent across five main riding days**, or roughly **580 m per riding day**. Two days are reserved for hiking or weather flexibility. Two complete days in Brussels follow the arrival afternoon. These are moderate April targets for Boen on his own bike, with real hills and opportunities to extend the loops.
+The **short-route baseline is about 220 km and 2,900 m of ascent across five main riding days**, or roughly **580 m per riding day**. These establish the overnight spacing. Longer variants can be ridden together, or Piaw can extend independently after a shared start while Xiaoqin and Boen take the shorter route to the same hotel. Two days are reserved for hiking or weather flexibility, and two complete days in Brussels follow the arrival afternoon. The shared pannier arrangement keeps Xiaoqin and Boen lightly loaded on the moving days.
 
 ### What this changes
 
@@ -28,7 +28,8 @@ The working cycling budget is **about 220 km and 2,900 m of ascent across five m
 | Bruges city stay | Brussels city stay | Direct arrival from Frankfurt and direct onward train to Namur |
 | Bouillon / Semois and an awkward return | Dinant, Rochefort and Durbuy | Scenic riding finishes near the direct Liège rail corridor |
 | Several changes on long regional-train days | One train change across the core itinerary | Makes the transport proportionate to a two-week holiday |
-| Higher climbing on consecutive touring stages | Five shorter hill rides with two walking/flex days | Boen must now do his own climbing; April fitness is lower |
+| One riding distance for everyone | Short and extended routes ending at the same accommodation | Share the main sights, then choose distance and climbing independently |
+| Touring luggage distributed across the riders | Piaw carries the shared panniers on moving days | Xiaoqin and Boen ride with light personal essentials |
 
 **The scenery tradeoff is real.** This gives up Bruges' canals and the Semois' largest wooded-meander panoramas. It retains river cliffs, limestone hills, castles, village roads and worthwhile hiking. I would accept that trade for the much simpler transport and a more relaxed family holiday.
 
@@ -54,9 +55,9 @@ The illustrative Brussels stay overlaps the Flemish Easter school holiday, **29 
 
 ## Day-by-day
 
-Custom riding distances and ascent are **rounded design estimates**, not measurements from finished GPX files. Hotel approaches and the final choice of paved roads will change them. Walking distance and ascent are separate.
+Custom riding distances and ascent are **rounded design estimates**, not measurements from finished GPX files. The table shows the **short versions**; longer alternatives follow below. Hotel approaches and the final choice of paved roads will change them. Walking distance and ascent are separate.
 
-| Day / illustrative date | Plan | Main cycling target | Overnight |
+| Day / illustrative date | Plan | Short-route cycling target | Overnight |
 |---|---|---:|---|
 | **1 · Sat 3 Apr** | Nonstop **SFO → Frankfurt**, overnight flight | — | In flight |
 | **2 · Sun 4 Apr** | Arrive, assemble and check three singles; store flight cases | Optional shakedown | **Frankfurt** |
@@ -73,7 +74,33 @@ Custom riding distances and ascent are **rounded design estimates**, not measure
 | **13 · Thu 15 Apr** | Short ride to Barvaux; **direct local train to Liège → direct ICE to Frankfurt Airport**; retrieve cases and pack | **~5–7 km station access** if staying in Durbuy | **Frankfurt** |
 | **14 · Fri 16 Apr** | Nonstop **Frankfurt → SFO** | — | Home |
 
-**Five main rides: about 220 km / +2,900 m.** A more honest preliminary envelope is **210–240 km / +2,500–3,400 m**. The total excludes the shakedown, station access, any cycling to hiking trailheads and optional extensions. It is a planning target, not a completed route calculation.
+**Short versions of five main rides: about 220 km / +2,900 m.** A more honest preliminary envelope is **210–240 km / +2,500–3,400 m**. The total excludes the shakedown, station access, any cycling to hiking trailheads and optional extensions. It is a planning target, not a completed route calculation.
+
+## Flexible ride lengths and shared luggage
+
+**The overnight spacing sets the shorter route; it does not limit Piaw's riding distance.** Prepare two complete routes to the same accommodation, with a shared start and a clearly marked split where useful. Xiaoqin and Boen can continue together while Piaw takes the longer option. Anyone can choose a longer day when they feel like it.
+
+The following are **alternative whole-day planning targets**, not verified GPX measurements. Each column gives the day's total.
+
+| Riding day | Short version | Longer option to develop |
+|---|---:|---:|
+| **Namur → Dinant** | ~45 km / +550 m | **55–65 km / +800–1,000 m** |
+| **Dinant hill loop** | ~35 km / +550 m | **60–75 km / +900–1,200 m** |
+| **Dinant → Rochefort** | ~45 km / +600 m | **60–70 km / +800–1,000 m** |
+| **Rochefort hill loop** | ~45 km / +550 m | **60–80 km / +800–1,100 m** |
+| **Rochefort → Durbuy** | ~50 km / +650 m | **60–75 km / +800–1,100 m** |
+
+Choosing every longer option would produce approximately **295–365 km / +4,100–5,400 m** across those five days. There is no requirement for everyone to make the same choices. Day 12 can also become an additional riding day.
+
+### How the split works
+
+**Loop days in Dinant and Rochefort:** leave the touring luggage at the hotel, share the main sights and perhaps lunch, then split. Xiaoqin and Boen can return by the shorter route while Piaw adds another scenic hill loop. These are the simplest days for substantial independent extensions.
+
+**Moving days — Days 6, 9 and 11:** Piaw carries the shared panniers. A convenient default is to reach the accommodation together, leave the bags, and then decide whether to add an unloaded ride. A split en route also works if Piaw prefers: the shorter route continues to the hotel, while he takes a detour with the panniers.
+
+If Xiaoqin and Boen arrive first, they should have what they need until Piaw arrives, including access to the accommodation. Their small day bags can hold water, snacks, a rain layer and personal essentials; the shared overnight kit travels with Piaw. This keeps the luggage arrangement compatible with independent riding.
+
+The extended routes should earn their extra distance with worthwhile roads, villages or viewpoints. Specific split points and extensions still need to be chosen when the paved GPXs are built. **No short or extended navigation files have been produced yet.**
 
 ## The three main rail journeys
 
@@ -119,7 +146,7 @@ After the direct train to Namur, take the **hillier village-road route via Crupe
 
 The purpose is to leave the main river corridor for countryside and villages, then arrive at Dinant's Meuse setting. This is a custom road itinerary still to be mapped, with the final climb profile and surfaces checked before loading it onto the Garmins.
 
-The easier alternative is the **Meuse riverside route**, roughly **28–30 km**, if the weather is poor or Boen is tired. That is the escape option, not the defining ride of the holiday. Avoid scheduling both a long Namur sightseeing visit and the full hilly version on the same afternoon.
+The easier alternative is the **Meuse riverside route**, roughly **28–30 km**. It can serve as a weather option or a shorter route for Xiaoqin and Boen while Piaw takes the Crupet hills, with the shared start and split selected during GPX preparation. The hillier village route remains the main riding proposal. Avoid scheduling both a long Namur sightseeing visit and the full hilly version on the same afternoon.
 
 ## Day 7 — Celles, Vêves and the Leffe valley
 
@@ -127,7 +154,7 @@ Use Explore Meuse's published **“La descente de la Leffe”** road loop as the
 
 This is a useful short hill day: Celles, the Vêves castle area and the Leffe valley provide a reason for the climbing. The itinerary target rounds the ride to about **35 km**, without forcing it up to the earlier 1,300 m/day ambition.
 
-Stay in Dinant again. Day 7 and Day 8 can be exchanged around the weather.
+Stay in Dinant again. This is a prime day for Piaw's longer unloaded option after a shared start; Xiaoqin and Boen can finish the shorter loop. Day 7 and Day 8 can be exchanged around the weather.
 
 ## Day 8 — A real hiking day in the Lesse valley
 
@@ -145,7 +172,7 @@ Ride toward **Houyet**, then continue to **Rochefort**, targeting **40–50 km /
 
 Use village roads and a deliberate hill section on the Dinant–Houyet approach. The published **Houyet–Rochefort La Dorsale section is 18 km**, useful as a gentler finish. The quoted daily climbing comes from the intended custom approach and connections, not from attributing 600 m of ascent to that 18 km section.[^dorsale]
 
-This mixes a meaningful road ride with a forgiving final approach after the hiking day. Carry the touring bags between bases. Rochefort is the next two-night stop.
+This mixes a meaningful road ride with a forgiving final approach after the hiking day. Piaw carries the shared panniers to Rochefort, the next two-night stop. An independent extension can follow the hotel bag drop, or use a detour en route with the shorter route continuing directly to the accommodation.
 
 ## Day 10 — Han-sur-Lesse and Lavaux-Sainte-Anne
 
@@ -153,13 +180,13 @@ Use the official **Han-sur-Lesse / Lavaux-Sainte-Anne road loop**, published as 
 
 The published route includes the Éprave plain, a climb away from the greenway toward the ridges, the castle approach and the limestone countryside of the Calestienne. This provides a more varied day than simply following a river path.
 
-Because the bags remain at the hotel, this is also a useful day for an optional extension if everyone feels good. If a cave visit replaces some riding, verify its April opening and admission separately rather than trying to fit a full visit into an unchanged cycling day.
+Because the bags remain at the hotel, this is another natural day for a shared start followed by Piaw's independent extension, while Xiaoqin and Boen take the shorter route back. Everyone can choose the longer version if they want to. If a cave visit replaces some riding, verify its April opening and admission separately rather than trying to fit a full visit into an unchanged cycling day.
 
 ## Day 11 — Rochefort to Durbuy through Hotton
 
 Use the **Rochefort–Marche–Hotton–Durbuy corridor**. La Dorsale's published component distances are **17.5 km, 10 km and 15 km**, a **42.5 km backbone**. A selected hill-road variant and hotel connections produce the preliminary **45–55 km / +500–750 m** target; that ascent has not been measured on a finished track.[^dorsale]
 
-Use paved roads and established cycling links. Walking paths along the Ourthe are not automatically suitable bike shortcuts.
+Use paved roads and established cycling links. The more direct cycling corridor also gives Xiaoqin and Boen an option while Piaw adds hill roads; final distances depend on the chosen variants. Piaw carries the shared panniers, with any further unloaded ride available after reaching the hotel. Walking paths along the Ourthe are not automatically suitable bike shortcuts.
 
 **Durbuy is my preferred overnight for atmosphere. Barvaux is the practical alternative for station access.** They are not the same place. Staying in Durbuy means a short departure ride to Barvaux on Day 13; choosing a Barvaux hotel reduces that task but changes the setting.
 
@@ -167,7 +194,7 @@ Use paved roads and established cycling links. Walking paths along the Ourthe ar
 
 The official **Durbuy–Barvaux walking circuit is 10 km with +343 m**, combining Ourthe bends, limestone scenery and a ridge approach to Durbuy.[^ourthe-walk]
 
-Keep the rest of the day flexible. This can become a rest day or a short final ride if walking conditions are poor. Do not move an ambitious ride onto departure morning: Day 13's job is to reach Frankfurt with enough time to pack.
+Keep the rest of the day flexible. It can become a rest day or an additional ride for any of the family, including a longer unloaded option for Piaw. Do not move an ambitious ride onto departure morning: Day 13's job is to reach Frankfurt with enough time to pack.
 
 ## Days 13–14 — One change, then pack and fly
 
@@ -217,7 +244,7 @@ The savings here come from removing the need for a hired vehicle. **No date-spec
 
 The longer base stays give him several days without relocating. He can join the Brussels visit and both hikes.
 
-The moving days still need passenger routing checked separately. **Rochefort-Jemelle station is outside Rochefort town**, and **Durbuy's rail access is at Barvaux**, so “there is a train” is not a complete door-to-door plan. Include the town-station links and any local bus or taxi in his version. Do not depend on him to transport all the riders' luggage.
+The moving days still need passenger routing checked separately. **Rochefort-Jemelle station is outside Rochefort town**, and **Durbuy's rail access is at Barvaux**, so “there is a train” is not a complete door-to-door plan. Include the town-station links and any local bus or taxi in his version. Piaw carries the three cyclists' shared luggage, so the plan does not depend on Bowen transporting it.
 
 The headline one-change count describes the **riders' core itinerary**, not every journey a noncycling family member might take.
 
@@ -237,7 +264,7 @@ The plan is ready to compare and commit as a proposal. These items still determi
 - Confirm **three bicycle reservations** on the direct outbound and return ICE trains.
 - Check the specific April domestic departures and any engineering work affecting bike carriage.
 - Confirm Frankfurt case storage and secure bicycle storage at each base.
-- Choose the actual hotels, then produce and inspect the custom **paved** GPX tracks, ascent and short steep sections.
+- Choose the actual hotels, then produce and inspect separate **short and extended paved GPX tracks**, including common endpoints, split points, ascent and short steep sections.
 - Download the correct walking sections and recheck local access, especially after heavy rain.
 
 No booking-ready departure times, hotel availability or finished navigation files are implied by the map and daily budgets.
