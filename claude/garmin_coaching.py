@@ -807,6 +807,61 @@ def build_brief(
     unreliable_note = "  (unreliable)" if not context.readiness_reliable else ""
 
     # ── Build the brief ──
+    # BEGIN DAILY RHR ADDITION
+    # This reads the same Intervals.icu wellness rows as the 7-day average.
+    # Report the observation date so a delayed/missing reading isn't mistaken for today's.
+    daily_rhr_rows = []
+    for entry in wellness:
+        day = entry.get('id') or entry.get('date') or entry.get('calendarDate')
+        value = entry.get('restingHR')
+        if day and value is not None:
+            try:
+                bpm = float(value)
+            except (TypeError, ValueError):
+                continue
+            if bpm > 0:
+                daily_rhr_rows.append((str(day)[:10], bpm))
+    if daily_rhr_rows:
+        latest_rhr_date, latest_rhr = max(daily_rhr_rows, key=lambda item: item[0])
+        daily_rhr_text = f'{latest_rhr:.0f} bpm ({latest_rhr_date})'
+    else:
+        daily_rhr_text = '– (no daily measurement)'
+    # END DAILY RHR ADDITION
+    # BEGIN 7-DAY RHR TREND
+    # Use the same daily restingHR observations as the existing daily RHR line.
+    # Align dates to the report end date, not to the latest nonempty observation.
+    _rhr_by_date = {day: bpm for day, bpm in daily_rhr_rows}
+    # Prefer the report's end date; do not rely on an undefined `newest`.
+    _rhr_ctx = context if isinstance(context, dict) else {}
+    _rhr_end_value = (
+        _rhr_ctx.get('report_date')
+        or _rhr_ctx.get('period_end')
+        or _rhr_ctx.get('end_date')
+        or _rhr_ctx.get('newest')
+    )
+    if _rhr_end_value is None:
+        _rhr_end_value = max(
+            (
+                str(w.get('id') or w.get('date') or w.get('calendarDate'))[:10]
+                for w in wellness
+                if isinstance(w, dict)
+                and (w.get('id') or w.get('date') or w.get('calendarDate'))
+            ),
+            default=date.today().isoformat(),
+        )
+    _rhr_report_end = date.fromisoformat(str(_rhr_end_value)[:10])
+    _rhr_trend_lines = []
+    for _offset in range(6, -1, -1):
+        _day = _rhr_report_end - timedelta(days=_offset)
+        _value = _rhr_by_date.get(_day.isoformat())
+        _rhr_trend_lines.append(
+            f"      {_day.strftime('%b')} {_day.day:>2}: "
+            + (f"{_value:.0f} bpm" if _value is not None else "–")
+        )
+    daily_rhr_trend_text = '\n'.join(_rhr_trend_lines)
+    # END 7-DAY RHR TREND
+
+
     brief = f"""
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 📊 Weekly Training Check-in — {context.report_date.strftime('%B %d, %Y').replace(' 0', ' ')}
@@ -821,6 +876,9 @@ def build_brief(
    HRV rMSSD (last night): {fmt(last_hrv, 'ms')}{delta_str(last_hrv, avg_hrv)}
    HRV SDNN  (last night): {fmt(last_sdnn, 'ms')}{delta_str(last_sdnn, avg_sdnn)}
    Avg sleeping HR:         {fmt(last_sleep_hr, ' bpm')}
+   Resting HR (daily):       {daily_rhr_text}
+   Daily RHR (last 7 days):
+{daily_rhr_trend_text}
    ── 7-day averages ──────────────────
    HRV rMSSD (7d avg):     {fmt(avg_hrv, 'ms')}{trend(hrv_vals)}
    HRV SDNN  (7d avg):     {fmt(avg_sdnn, 'ms')}{trend(hrv_sdnn_vals)}
