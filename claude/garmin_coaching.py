@@ -862,6 +862,118 @@ def build_brief(
     # END 7-DAY RHR TREND
 
 
+    # BEGIN GARMIN NIGHTLY SLEEP DETAILS
+    # Intervals.icu provides sleepScore; its 'stress' is a self-rating
+    # on a 1-4 scale, NOT Garmin's overnight stress on a 0-100 scale.
+    import os as _nightly_os
+    from pathlib import Path as _nightly_Path
+    from datetime import date as _nightly_date
+
+    _nightly_context = context if isinstance(context, dict) else {}
+    _nightly_day = (
+        _nightly_context.get('report_date')
+        or _nightly_context.get('period_end')
+        or _nightly_context.get('end_date')
+        or _nightly_context.get('newest')
+    )
+    if _nightly_day is None:
+        _nightly_day = max(
+            (str(w.get('id') or w.get('date') or w.get('calendarDate'))[:10]
+             for w in wellness if isinstance(w, dict)
+             and (w.get('id') or w.get('date') or w.get('calendarDate'))),
+            default=_nightly_date.today().isoformat(),
+        )
+    _nightly_day = str(_nightly_day)[:10]
+    _nightly_rows = {
+        str(w.get('id') or w.get('date') or w.get('calendarDate'))[:10]: w
+        for w in wellness if isinstance(w, dict)
+        and (w.get('id') or w.get('date') or w.get('calendarDate'))
+    }
+    _nightly_record = _nightly_rows.get(_nightly_day, {})
+    _nightly_score = _nightly_record.get('sleepScore')
+    _nightly_score_text = (f'{_nightly_score:.0f} ({_nightly_day})'
+                           if isinstance(_nightly_score, (int, float))
+                           and not isinstance(_nightly_score, bool) else '–')
+    _nightly_stress_text = '– (Garmin Connect not enabled)'
+    _nightly_bb_text = '– (Garmin Connect not enabled)'
+    _nightly_feedback_text = '– (Garmin Connect not enabled)'
+
+    # Opt-in only: the existing Intervals API does not normally expose these.
+    # After one-time login, cached credentials live OUTSIDE the Git repo.
+    if _nightly_os.getenv('GARMIN_SLEEP_API', '').lower() in ('1','true','yes'):
+        _nightly_stress_text = '– (not available)'
+        _nightly_bb_text = '– (not available)'
+        _nightly_feedback_text = '– (not available)'
+        try:
+            from garminconnect import Garmin as _nightly_Garmin
+            _nightly_token_dir = _nightly_Path(
+                _nightly_os.getenv('GARMIN_TOKENSTORE', '~/.garminconnect')
+            ).expanduser()
+            if (_nightly_token_dir / 'garmin_tokens.json').is_file():
+                _nightly_client = _nightly_Garmin()
+            elif _nightly_os.getenv('GARMIN_EMAIL') and _nightly_os.getenv('GARMIN_PASSWORD'):
+                _nightly_client = _nightly_Garmin(
+                    _nightly_os.environ['GARMIN_EMAIL'],
+                    _nightly_os.environ['GARMIN_PASSWORD'],
+                )
+            else:
+                raise RuntimeError('No Garmin login tokens; run setup_garmin_sleep.py once')
+            _nightly_client.login(str(_nightly_token_dir))
+            _nightly_data = _nightly_client.get_sleep_data(_nightly_day) or {}
+            _nightly_dto = _nightly_data.get('dailySleepDTO') or {}
+            # Never substitute a different calendar day's sleep results.
+            _nightly_date_in_payload = _nightly_dto.get('calendarDate')
+            if _nightly_date_in_payload and str(_nightly_date_in_payload)[:10] != _nightly_day:
+                raise ValueError('Garmin returned sleep for a different date')
+            _nightly_gscore = (_nightly_dto.get('sleepScores') or {}).get('overall') or {}
+            _nightly_gscore = _nightly_gscore.get('value')
+            if _nightly_gscore is not None and _nightly_score is None:
+                _nightly_score_text = f'{float(_nightly_gscore):.0f} ({_nightly_day}, Garmin)'
+            _nightly_stress = _nightly_dto.get('avgSleepStress')
+            _nightly_rating = ((_nightly_dto.get('sleepScores') or {})
+                               .get('stress') or {}).get('qualifierKey')
+            if isinstance(_nightly_stress, (int, float)) and 0 <= _nightly_stress <= 100:
+                _nightly_stress_text = f'{_nightly_stress:.0f}/100'
+                if _nightly_rating:
+                    _nightly_stress_text += f' ({str(_nightly_rating).replace(chr(95), chr(32)).title()})'
+            elif _nightly_rating:
+                _nightly_stress_text = str(_nightly_rating).replace('_', ' ').title()
+            _nightly_change = _nightly_data.get('bodyBatteryChange')
+            if isinstance(_nightly_change, (int, float)) and not isinstance(_nightly_change, bool):
+                _nightly_bb_text = f'{_nightly_change:+.0f} points overnight'
+            # Bedtime/wake values are only displayed when timestamped samples are
+            # available; don't invent them from a single all-day Body Battery value.
+            _nightly_samples = _nightly_data.get('sleepBodyBattery') or []
+            _nightly_points = []
+            for _point in _nightly_samples:
+                if not isinstance(_point, dict):
+                    continue
+                _value = _point.get('value')
+                _when = _point.get('startGMT')
+                if isinstance(_value, (int, float)) and _when is not None and 0 <= _value <= 100:
+                    try:
+                        _nightly_points.append((int(_when), int(_value)))
+                    except (ValueError, TypeError):
+                        pass
+            if len(_nightly_points) >= 2:
+                _nightly_points.sort()
+                _first = _nightly_points[0][1]
+                _last = _nightly_points[-1][1]
+                # Approximate edges of the sampled sleep window, not a day's max/min.
+                _nightly_bb_text = f'{_first} → {_last} (≈{_last-_first:+d} overnight)'
+            _nightly_feedback = _nightly_dto.get('sleepScoreFeedback')
+            if isinstance(_nightly_feedback, str) and _nightly_feedback.strip():
+                _nightly_feedback_text = _nightly_feedback.replace('_', ' ').strip().capitalize()[:100]
+        except Exception as _nightly_exc:
+            # Never break the coaching brief because Garmin login/API is down.
+            # Do not disclose credentials, tokens or raw exception text.
+            _nightly_stress_text = '– (Garmin read failed)'
+            _nightly_bb_text = '– (Garmin read failed)'
+            _nightly_feedback_text = '– (Garmin read failed)'
+            print(f'Note: Garmin sleep extras unavailable ({type(_nightly_exc).__name__}).',
+                  file=__import__('sys').stderr)
+    # END GARMIN NIGHTLY SLEEP DETAILS
+
     brief = f"""
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 📊 Weekly Training Check-in — {context.report_date.strftime('%B %d, %Y').replace(' 0', ' ')}
@@ -876,6 +988,10 @@ def build_brief(
    HRV rMSSD (last night): {fmt(last_hrv, 'ms')}{delta_str(last_hrv, avg_hrv)}
    HRV SDNN  (last night): {fmt(last_sdnn, 'ms')}{delta_str(last_sdnn, avg_sdnn)}
    Avg sleeping HR:         {fmt(last_sleep_hr, ' bpm')}
+   Sleep score (last night):  {_nightly_score_text}
+   Sleep stress (avg):        {_nightly_stress_text}
+   Body Battery (sleep):      {_nightly_bb_text}
+   Garmin sleep feedback:     {_nightly_feedback_text}
    Resting HR (daily):       {daily_rhr_text}
    Daily RHR (last 7 days):
 {daily_rhr_trend_text}
