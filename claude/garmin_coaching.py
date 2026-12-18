@@ -973,6 +973,36 @@ def build_brief(
             print(f'Note: Garmin sleep extras unavailable ({type(_nightly_exc).__name__}).',
                   file=__import__('sys').stderr)
     # END GARMIN NIGHTLY SLEEP DETAILS
+    # BEGIN 7-DAY OVERNIGHT RECOVERY HISTORY
+    # Reuse existing Garmin authentication and already-fetched current night.
+    try:
+        from garmin_coaching_observability import seven_day_sleep_history as _obs_sleep_fn
+        _obs_sleep_history = _obs_sleep_fn(
+            _nightly_day,
+            client=locals().get('_nightly_client'),
+            current_payload=locals().get('_nightly_data'),
+            enabled=_nightly_os.getenv('GARMIN_SLEEP_API', '').lower() in ('1', 'true', 'yes'),
+        )
+    except Exception as _obs_error:
+        _obs_sleep_history = '      – (sleep history unavailable)'
+        print(f'Sleep history unavailable ({type(_obs_error).__name__}).', file=__import__('sys').stderr)
+    # END 7-DAY OVERNIGHT RECOVERY HISTORY
+
+
+    # BEGIN LOCAL ACTIVITY HR QUALITY FLAGS
+    # Raw Garmin time-series quality flags: warning-only; never replace HR values.
+    try:
+        from garmin_coaching_observability import activity_hr_quality as _obs_hr_fn
+        _obs_context = context if isinstance(context, dict) else {}
+        _obs_hr_quality = _obs_hr_fn(
+            activities,
+            report_day=_obs_context.get('report_date') or _nightly_day,
+            data_dir=_obs_context.get('activity_files_dir') or _obs_context.get('activity_dir'),
+        )
+    except Exception as _obs_error:
+        _obs_hr_quality = '      – (activity HR-quality check unavailable)'
+        print(f'HR quality check unavailable ({type(_obs_error).__name__}).', file=__import__('sys').stderr)
+    # END LOCAL ACTIVITY HR QUALITY FLAGS
 
     brief = f"""
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -992,6 +1022,8 @@ def build_brief(
    Sleep stress (avg):        {_nightly_stress_text}
    Body Battery (sleep):      {_nightly_bb_text}
    Garmin sleep feedback:     {_nightly_feedback_text}
+   Overnight recovery (last 7 days):
+{_obs_sleep_history}
    Resting HR (daily):       {daily_rhr_text}
    Daily RHR (last 7 days):
 {daily_rhr_trend_text}
@@ -1010,6 +1042,9 @@ def build_brief(
    ATL (fatigue):      {fmt(atl)}{unreliable_note}
    CTL (fitness):      {fmt(ctl)}{unreliable_note}
    Form (TSB):         {fmt(form)}  {form_label}
+
+🧪  ACTIVITY HR DATA QUALITY (last 7 days)
+{_obs_hr_quality}
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Based on the above, please:
